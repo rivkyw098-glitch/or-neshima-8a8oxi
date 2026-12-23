@@ -653,7 +653,7 @@ footer{border-top:none}
 
 
 /* ==========================================================================
-   Hero נושם (19/11/2026): סרטון המדבר המצויר, ומעליו טקסט שצף בנשימות.
+   Hero נושם (19/11/2026): סרטון המדבר המצויר, ומעליו השם והמשפטים.
    צבע הטקסט עוקב אחרי השמיים בסרטון (JS, --sky-dark בין 0 ל-1):
    חום על שמי הבוקר הבהירים, שמנת כשהשמיים מחשיכים. בלי JS נשאר חום עם הילה בהירה.
    ========================================================================== */
@@ -683,25 +683,14 @@ footer{border-top:none}
   50%    {transform:scale(1.03);letter-spacing:.015em}
 }
 
-/* המשפטים: אחד בכל נשימה, 8 שניות, ארבעה משפטים = 32 שניות */
-.breath-lines{position:relative;width:100%;max-width:520px;height:5.4em;margin:26px auto 0}
+/* המשפטים: כולם יחד, שורה מתחת לשורה, ונשארים כתובים (אור, 23/12/2026) */
+.breath-lines{width:100%;max-width:520px;margin:26px auto 0}
 .breath-line{
-  position:absolute;inset-inline:0;top:50%;
   font-family:var(--serif);font-size:clamp(1.35rem,5.6vw,1.85rem);line-height:1.4;
   color:var(--tx);text-shadow:0 0 24px var(--glow);
-  opacity:0;transform:translateY(-50%);
-  animation:lineBreath 20s ease-in-out infinite;
 }
-.breath-line:nth-child(2){animation-delay:5s}
-.breath-line:nth-child(3){animation-delay:10s}
-.breath-line:nth-child(4){animation-delay:15s}
-@keyframes lineBreath{
-  0%   {opacity:0;filter:blur(8px);transform:translateY(calc(-50% + 14px)) scale(.96)}
-  11%  {opacity:1;filter:blur(0);  transform:translateY(-50%) scale(1)}
-  16%  {opacity:1;filter:blur(0);  transform:translateY(-50%) scale(1.01)}
-  25%  {opacity:0;filter:blur(6px);transform:translateY(calc(-50% - 12px)) scale(1.03)}
-  100% {opacity:0;filter:blur(6px);transform:translateY(calc(-50% - 12px)) scale(1.03)}
-}
+.breath-line + .breath-line{margin-top:8px}
+.brand-title,.brand-sub,.breath-line{transition:color .35s ease,text-shadow .35s ease}
 .breath-hero .btn-row{margin-top:auto;padding-top:34px}
 .breath-hero .btn-ghost{
   color:var(--ink);background:rgba(255,248,236,.72);border-color:rgba(255,248,236,.9);
@@ -711,8 +700,6 @@ footer{border-top:none}
 
 @media (prefers-reduced-motion:reduce){
   .brand-title{animation:none}
-  .breath-lines{height:auto}
-  .breath-line{position:static;opacity:1;transform:none;animation:none;filter:none;margin-top:6px}
 }
 
 /* פס לבן מפריד מתחת לסרטון הפתיחה */
@@ -808,7 +795,8 @@ footer{border-top:none}
   -webkit-mask-image:radial-gradient(ellipse 72% 68% at 50% 50%,#000 52%,rgba(0,0,0,.6) 70%,transparent 100%);
           mask-image:radial-gradient(ellipse 72% 68% at 50% 50%,#000 52%,rgba(0,0,0,.6) 70%,transparent 100%);
 }
-.media-tall{width:calc(100% + 48px);max-width:560px;margin-inline:-24px}
+/* בלי שוליים שליליים: ל-.feature אין ריווח בצדדים, וחריגה מהמסך הזיזה את כל הדף ימינה בטלפון (23/12/2026) */
+.media-tall{width:100%;max-width:560px;margin-inline:auto}
 .media-wide{width:calc(100% + 48px);max-width:none;margin:22px -24px 0;aspect-ratio:800/414}
 .media-wide{
   -webkit-mask-image:radial-gradient(ellipse 70% 66% at 50% 50%,#000 50%,rgba(0,0,0,.55) 70%,transparent 100%);
@@ -884,6 +872,8 @@ footer{border-top:none}
   .feature .feature-text,.feature.rev .feature-text{justify-self:stretch;max-width:400px}
 }
 </style>
+<!-- באנר עוגיות ו-GTM. כבוי עד שממלאים GTM_ID בקובץ -->
+<script src="assets/consent.js"></script>
 </head>
 <body>
 
@@ -892,7 +882,7 @@ footer{border-top:none}
 <!-- ==================================================================== -->
 <header class="hero breath-hero">
   <!-- סרטון המדבר המצויר (Gemini, 19/11/2026), לולאה של 8 שניות: בוקר, שקיעה, כוכבים ובחזרה.
-       מעליו "נשימה במדבר" והמשפטים של אור, שצפים פנימה והחוצה בקצב של נשימה. -->
+       מעליו "נשימה במדבר" והמשפטים של אור, שורה מתחת לשורה. -->
   <div class="vid-bg" aria-hidden="true">
     <video data-bg data-wide="assets/vid/desert-wide.mp4" data-wide-poster="assets/vid/desert-wide.jpg"
            src="assets/vid/desert.mp4" poster="assets/vid/desert.jpg"
@@ -904,7 +894,7 @@ footer{border-top:none}
     <p data-t="hero-title" class="brand-title" aria-hidden="true">נשימה במדבר</p>
     <p data-t="hero-sub" class="brand-sub" aria-hidden="true">סדנאות נשימה מעגלית במכתש רמון</p>
 
-    <!-- המשפטים של אור, מילה במילה. כל משפט הוא נשימה אחת: שאיפה פנימה, נשיפה החוצה -->
+    <!-- המשפטים של אור, מילה במילה. כולם מוצגים יחד -->
     <div class="breath-lines">
       <p data-t="hero-line-1" class="breath-line">לתת שקט לחלחל פנימה</p>
       <p data-t="hero-line-2" class="breath-line">סדנאות לזוגות וקבוצות קטנות</p>
@@ -1610,6 +1600,7 @@ footer{border-top:none}
       }
 
       var url = "https://wa.me/" + (window.OR_WHATSAPP || WHATSAPP) + "?text=" + encodeURIComponent(lines.join("\n"));
+      if (window.orTrack) { window.orTrack("form_submit"); }
       window.open(url, "_blank", "noopener");
     });
   }
@@ -1650,7 +1641,7 @@ footer{border-top:none}
         return sum / (d.length / 4) / 255;
       } catch (e) { live = false; return null; }
     }
-    var last = 0, L = 0.8;
+    var last = 0, L = 0.8, t = 0;
     function tick(now) {
       if (now - last > 120) {
         last = now;
@@ -1661,8 +1652,8 @@ footer{border-top:none}
           m = SKY[i] + (SKY[(i + 1) % SKY.length] - SKY[i]) * f;
         }
         L += (m - L) * 0.5;
-        var t = Math.min(1, Math.max(0, (0.66 - L) / 0.22));
-        t = t * t * (3 - 2 * t);
+        /* מעבר מהיר בין חום לשמנת. מעבר הדרגתי עבר דרך צבע שנבלע בשמיים, והכיתוב נעלם לרגע (23/12/2026) */
+        if (L < 0.48) t = 1; else if (L > 0.54) t = 0;
         hero.style.setProperty("--tx", mix(DARK, LIGHT, t));
         hero.style.setProperty("--glow", t < 0.5
           ? "rgba(255,246,232," + (0.7 * (1 - t * 2)).toFixed(2) + ")"
@@ -1721,8 +1712,7 @@ footer{border-top:none}
       });
     }
 
-    /* אחרי מחיקה: כרטיס, שלב או פרט שכל הטקסטים בו נמחקו נעלם כולו,
-       והמשפטים הצפים בפתיחה מתחלקים מחדש בנשימות, בלי "נשימה ריקה". */
+    /* אחרי מחיקה: כרטיס, שלב או פרט שכל הטקסטים בו נמחקו נעלם כולו. */
     function tidyHidden() {
       document.querySelectorAll(".card, .step, .fact, .btn-row").forEach(function (box) {
         var parts = box.querySelectorAll("[data-t]");
@@ -1735,24 +1725,6 @@ footer{border-top:none}
         }
         box.style.display = all ? "none" : "";
       });
-      var lines = [].filter.call(document.querySelectorAll(".breath-line"), function (l) { return !l.hidden; });
-      var n = lines.length;
-      var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (n && n !== 4 && !still) {
-        var P = 5, D = P * n, k = function (sec) { return (sec / D * 100).toFixed(2) + "%"; };
-        var css = "@keyframes lineBreathN{0%{opacity:0;filter:blur(8px);transform:translateY(calc(-50% + 14px)) scale(.96)}" +
-          k(2.2) + "{opacity:1;filter:blur(0);transform:translateY(-50%) scale(1)}" +
-          k(3.2) + "{opacity:1;filter:blur(0);transform:translateY(-50%) scale(1.01)}" +
-          k(5) + ",100%{opacity:0;filter:blur(6px);transform:translateY(calc(-50% - 12px)) scale(1.03)}}";
-        if (n === 1) css = "@keyframes lineBreathN{0%,100%{opacity:.86;filter:blur(0);transform:translateY(-50%) scale(.99)}50%{opacity:1;filter:blur(0);transform:translateY(-50%) scale(1.02)}}";
-        var st = document.getElementById("breathN") || document.head.appendChild(document.createElement("style"));
-        st.id = "breathN"; st.textContent = css;
-        lines.forEach(function (l, j) {
-          l.style.animationName = "lineBreathN";
-          l.style.animationDuration = (n === 1 ? 8 : D) + "s";
-          l.style.animationDelay = (n === 1 ? 0 : P * j) + "s";
-        });
-      }
     }
 
     tidyHidden(); /* גם לפני שהגיליון ענה, לפי מה שכבר מוסתר בדף */

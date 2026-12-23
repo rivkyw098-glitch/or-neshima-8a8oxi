@@ -683,13 +683,20 @@ footer{border-top:none}
   50%    {transform:scale(1.03);letter-spacing:.015em}
 }
 
-/* המשפטים: כולם יחד, שורה מתחת לשורה, ונשארים כתובים (אור, 23/12/2026) */
+/* המשפטים: קודם הכותרת, ואחריה כל שורה בנפרד, ונשארות כתובות (אור, 23/12/2026) */
 .breath-lines{width:100%;max-width:520px;margin:26px auto 0}
 .breath-line{
   font-family:var(--serif);font-size:clamp(1.35rem,5.6vw,1.85rem);line-height:1.4;
   color:var(--tx);text-shadow:0 0 24px var(--glow);
 }
 .breath-line + .breath-line{margin-top:8px}
+/* מתחיל רק כשהטקסט מוצג (בלי t-wait). --i נקבע ב-tidyHidden לפי השורות שלא נמחקו */
+.breath-line{opacity:0}
+html:not(.t-wait) .breath-line{animation:lineIn 1.2s ease-out both;animation-delay:calc(1.5s + var(--i,0) * 1.4s)}
+.breath-line:nth-child(2){--i:1}
+.breath-line:nth-child(3){--i:2}
+.breath-line:nth-child(4){--i:3}
+@keyframes lineIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .brand-title,.brand-sub,.breath-line{transition:color .35s ease,text-shadow .35s ease}
 .breath-hero .btn-row{margin-top:auto;padding-top:34px}
 .breath-hero .btn-ghost{
@@ -700,6 +707,7 @@ footer{border-top:none}
 
 @media (prefers-reduced-motion:reduce){
   .brand-title{animation:none}
+  .breath-line,html:not(.t-wait) .breath-line{opacity:1;animation:none}
 }
 
 /* פס לבן מפריד מתחת לסרטון הפתיחה */
@@ -894,7 +902,7 @@ footer{border-top:none}
     <p data-t="hero-title" class="brand-title" aria-hidden="true">נשימה במדבר</p>
     <p data-t="hero-sub" class="brand-sub" aria-hidden="true">סדנאות נשימה מעגלית במכתש רמון</p>
 
-    <!-- המשפטים של אור, מילה במילה. כולם מוצגים יחד -->
+    <!-- המשפטים של אור, מילה במילה. מופיעים שורה אחרי שורה ונשארים -->
     <div class="breath-lines">
       <p data-t="hero-line-1" class="breath-line">לתת שקט לחלחל פנימה</p>
       <p data-t="hero-line-2" class="breath-line">סדנאות לזוגות וקבוצות קטנות</p>
@@ -1725,6 +1733,11 @@ footer{border-top:none}
         }
         box.style.display = all ? "none" : "";
       });
+      /* שורה שנמחקה בגיליון לא משאירה הפסקה. אחרי שההופעה התחילה לא נוגעים בתזמון */
+      if (document.documentElement.classList.contains("t-wait")) {
+        [].filter.call(document.querySelectorAll(".breath-line"), function (l) { return !l.hidden; })
+          .forEach(function (l, j) { l.style.setProperty("--i", j); });
+      }
     }
 
     tidyHidden(); /* גם לפני שהגיליון ענה, לפי מה שכבר מוסתר בדף */
